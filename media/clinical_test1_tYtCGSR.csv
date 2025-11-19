@@ -1,2 +1,0 @@
-sample_id,age,sex,ethnicity,BMI,systolic_bp,diastolic_bp,total_cholesterol_mmol_L,HDL_mmol_L,LDL_mmol_L,triglycerides_mmol_L,fasting_glucose_mmol_L,HbA1c_percent,smoking_status,alcohol_units_per_week,physical_activity_level,family_history_diabetes,family_history_CVD,med_antihypertensive,med_statins,comorbidities_count,risk_score_diabetes,risk_score_CVD,risk_score_CKD,risk_score_COPD,disease_label,disease_binary
-T001,45,F,Asian,26.2,130,85,5.5,1.4,3.5,1.2,5.8,5.6,Yes,5,Moderate,Yes,No,Yes,No,1,0.42,0.38,0.25,0.18,Diabetes,1
