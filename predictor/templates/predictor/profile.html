@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile | Chronic Disease Prediction</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #ffffff);
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 60px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 700px;
+      width: 100%;
+      background-color: #ffffff;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #00796b;
+      margin-bottom: 30px;
+    }
+
+    .profile-pic {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+    }
+
+    .profile-pic img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #00796b;
+    }
+
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: 600;
+      color: #555;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background-color: #f9f9f9;
+      font-size: 1rem;
+    }
+
+    .center-button {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 12px 30px;
+      background-color: #00796b;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #004d40;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+        margin: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>User Profile</h1>
+
+    <div class="profile-pic">
+      <img src="https://via.placeholder.com/120" alt="Profile Picture" />
+    </div>
+      <form method="POST">
+        {% csrf_token %}
+        
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" value="{{ user.username }}" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="{{ user.email }}" required />
+
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" value="{{ profile.age }}" />
+
+        <label for="gender">Gender</label>
+        <input type="text" id="gender" name="gender" value="{{ profile.gender }}" />
+
+        <label for="blood_group">Blood Group</label>
+        <input type="text" id="blood_group" name="blood_group" value="{{ profile.blood_group }}" />
+
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" value="{{ profile.phone }}" />
+
+        <div class="center-button">
+          <button type="submit">Update Profile</button>
+        </div>
+      </form>
+
+      {% if messages %}
+        <ul>
+          {% for message in messages %}
+            <li style="color:green">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+
+</body>
+</html>

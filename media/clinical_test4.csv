@@ -1,0 +1,2 @@
+sample_id,age,sex,ethnicity,BMI,systolic_bp,diastolic_bp,total_cholesterol_mmol_L,HDL_mmol_L,LDL_mmol_L,triglycerides_mmol_L,fasting_glucose_mmol_L,HbA1c_percent,smoking_status,alcohol_units_per_week,physical_activity_level,family_history_diabetes,family_history_CVD,med_antihypertensive,med_statins,comorbidities_count,risk_score_diabetes,risk_score_CVD,risk_score_CKD,risk_score_COPD,disease_label,disease_binary
+P004,55,F,Hispanic,33.5,160,100,7.1,1.0,4.7,2.3,9.0,8.0,Yes,12,Low,Yes,Yes,Yes,Yes,4,0.90,0.86,0.63,0.50,Heart Disease,1

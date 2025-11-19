@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload Data | Chronic Disease Prediction</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #ffffff);
+      color: #333;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+      padding: 40px;
+      background-color: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      text-align: center;
+      color: #00796b;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: 600;
+      color: #555;
+    }
+
+    input[type="file"] {
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background-color: #f9f9f9;
+      width: 100%;
+    }
+
+    .center-button {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 12px 30px;
+      background-color: #00796b;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #004d40;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+        margin: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Upload Your Data</h1>
+    <form method="POST" action="{% url 'upload' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      <label for="dnaFile">Upload DNA File</label>
+      <input type="file" id="dnaFile" name="dnaFile" accept=".txt,.csv,.json" required />
+
+      <label for="clinicalFile">Upload Clinical Data</label>
+      <input type="file" id="clinicalFile" name="clinicalFile" accept=".txt,.csv,.json" required />
+
+      <div class="center-button">
+        <button type="submit">Submit Files</button>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>

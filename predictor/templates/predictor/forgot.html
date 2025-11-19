@@ -1,0 +1,113 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forgot Password | Chronic Disease Prediction</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #ffffff);
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background-color: #ffffff;
+      padding: 28px;
+      border-radius: 10px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 10px 0;
+      color: #00796b;
+      font-size: 1.4rem;
+    }
+
+    p.lead {
+      margin: 0 0 18px 0;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    label {
+      display: block;
+      text-align: left;
+      margin: 12px 0 6px 0;
+      font-weight: 600;
+      color: #444;
+    }
+
+    input[type="email"] {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #dcdcdc;
+      border-radius: 8px;
+      background-color: #fafafa;
+      box-sizing: border-box;
+      font-size: 1rem;
+    }
+
+    .btn {
+      margin-top: 18px;
+      width: 100%;
+      padding: 12px;
+      background-color: #00796b;
+      color: #fff;
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .btn:hover { background-color: #006155; }
+
+    .links {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    .links a {
+      color: #00796b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .messages { margin-top: 12px; color: #c0392b; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Forgot Password</h1>
+    <p class="lead">Enter your registered email address. We'll send instructions to reset your password.</p>
+
+    <form method="POST" action="">
+      {% csrf_token %}
+      <label for="email">Email address</label>
+      <input id="email" type="email" name="email" placeholder="you@example.com" required />
+
+      <button class="btn" type="submit">Send Reset Link</button>
+    </form>
+
+    <div class="messages">
+      {% for message in messages %}
+        <div>{{ message }}</div>
+      {% endfor %}
+    </div>
+
+    <div class="links">
+      <div>Remembered your password? <a href="{% url 'login' %}">Login</a></div>
+      <div style="margin-top:8px;"><a href="{% url 'home' %}">Back to Home</a></div>
+    </div>
+  </div>
+</body>
+</html>

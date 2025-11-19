@@ -1,0 +1,2 @@
+sample_id,age,sex,ethnicity,BMI,systolic_bp,diastolic_bp,total_cholesterol_mmol_L,HDL_mmol_L,LDL_mmol_L,triglycerides_mmol_L,fasting_glucose_mmol_L,HbA1c_percent,smoking_status,alcohol_units_per_week,physical_activity_level,family_history_diabetes,family_history_CVD,med_antihypertensive,med_statins,comorbidities_count
+P202,58,F,Asian,31.2,142,92,5.9,1.0,3.9,2.1,8.7,7.9,No,4,Low,Yes,No,Yes,No,3

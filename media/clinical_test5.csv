@@ -1,0 +1,2 @@
+sample_id,age,sex,ethnicity,BMI,systolic_bp,diastolic_bp,total_cholesterol_mmol_L,HDL_mmol_L,LDL_mmol_L,triglycerides_mmol_L,fasting_glucose_mmol_L,HbA1c_percent,smoking_status,alcohol_units_per_week,physical_activity_level,family_history_diabetes,family_history_CVD,med_antihypertensive,med_statins,comorbidities_count,risk_score_diabetes,risk_score_CVD,risk_score_CKD,risk_score_COPD,disease_label,disease_binary
+P005,48,M,European,28.1,135,85,5.9,1.3,3.6,1.5,6.7,6.1,No,7,Moderate,Yes,No,No,Yes,2,0.54,0.49,0.30,0.18,Hypertension,1
